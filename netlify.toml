@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain static HTML site: no framework, package manager or build step.
+# Netlify publishes the repository root as it is.
+[build]
+  publish = "."
