@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0514" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AS KING 78" />
+  <title>AS KING 78 — Free Fire India Daily Tournaments</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0514',
+            violetGlow: '#c084fc',
+            amberGold: '#fbbf24',
+          },
+          boxShadow: {
+            glowViolet: '0 0 24px -4px rgba(192, 132, 252, 0.35)',
+            glowGold: '0 0 24px -4px rgba(251, 191, 36, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #240c42 0%, #0b0514 45%, #050209 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Ambient esports background orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* Frosted glass card */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(192, 132, 252, 0.08) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 12px 32px -12px rgba(251, 191, 36, 0.18);
+    }
+
+    /* Floating iOS bottom tab bar */
+    .ios-tab-bar {
+      background: rgba(15, 7, 26, 0.78);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Smooth tab panel fade-in */
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle pulse for live badge */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar hidden for clean iOS feel */
+    ::-webkit-scrollbar {
+      width: 0px;
+      height: 0px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violetGlow/30 selection:text-white">
+  <!-- Background Ambient Glows -->
+  <div class="ambient-orb w-72 h-72 bg-purple-700 -top-20 -left-16"></div>
+  <div class="ambient-orb w-64 h-64 bg-amber-500/40 top-1/3 -right-20"></div>
+  <div class="ambient-orb w-80 h-80 bg-fuchsia-800/40 bottom-10 left-1/4"></div>
+
+  <!-- App Shell: Full-width on mobile, sleek iPhone preview on desktop -->
+  <div class="relative z-10 w-full max-w-[440px] mx-auto min-h-screen flex flex-col pb-28 sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[40px] sm:border sm:border-purple-500/25 sm:bg-[#0b0514]/65 sm:shadow-[0_0_80px_rgba(126,34,206,0.28)] sm:overflow-hidden">
+
+    <!-- Top iOS-style Status Header -->
+    <header class="sticky top-0 z-30 px-5 pt-4 pb-3 bg-[#0b0514]/75 backdrop-blur-xl border-b border-white/10">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl overflow-hidden border-2 border-rose-500/70 shadow-[0_0_20px_rgba(244,63,94,0.35)] bg-black flex-shrink-0">
+            <img
+              src="GEM_PHOTO_49BF1DE5-F667-4656-BD26-443BD6BC3F68_L0_001_28296D37-964D-489D-AC4C-323ED61611D1_133BE898-5B67-461A-8351-F074A0FAD78D.jpeg"
+              alt="AS King 78 Mascot Logo"
+              onerror="this.onerror=null;this.src='https://placehold.co/88x88/1a050a/f43f5e?text=AS78';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-[15px] font-extrabold tracking-tight text-white leading-none">AS KING <span class="text-rose-400">78</span></h1>
+            </div>
+            <p class="text-[11px] text-purple-200/70 font-medium mt-0.5 flex items-center gap-1">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+              <a href="https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==" target="_blank" rel="noopener noreferrer" class="hover:text-violetGlow transition">@as______king_78</a> • Daily Tourney
+            </p>
+          </div>
+        </div>
+        <!-- Highlighted ₹10 Entry Fee Badge -->
+        <div class="px-3 py-1.5 rounded-full bg-amberGold/15 border border-amberGold/50 text-amberGold font-extrabold text-xs tracking-wide shadow-glowGold flex items-center gap-1">
+          <span>₹10</span>
+          <span class="text-[10px] font-semibold text-amber-200/90 uppercase">Entry</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+
+      <!-- ======================================================= -->
+      <!-- TAB 1: HOME                                             -->
+      <!-- ======================================================= -->
+      <section id="tab-home" class="tab-panel active space-y-4">
+
+        <!-- Mandatory Follow Rule Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-red-600/25 via-rose-500/20 to-amber-500/20 border border-rose-400/40 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-rose-500/30 border border-rose-400/50 flex items-center justify-center text-rose-200 text-xs font-bold">!</span>
+            <p class="text-[11px] font-extrabold tracking-wide text-rose-100 leading-snug">
+              FOLLOW FIRST, THEN REGISTER — <span class="text-amberGold">NO FOLLOW = NO ENTRY</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Hero Esports Card with Front Mascot Showcase & Live Countdown Timer -->
+        <div class="glass-card rounded-3xl p-5 relative overflow-hidden border border-rose-500/35">
+          <div class="absolute -right-10 -top-10 w-36 h-36 bg-rose-600/25 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-32 h-32 bg-amberGold/20 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-[10px] font-bold uppercase tracking-wider text-rose-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-400 live-dot"></span>
+                Free Fire India
+              </span>
+              <span class="text-[11px] font-bold text-amberGold">Tonight 8:00 PM IST</span>
+            </div>
+
+            <!-- Front Esports Mascot Banner -->
+            <div class="flex items-center gap-3.5 rounded-2xl bg-black/55 border border-rose-500/30 p-2.5 mb-3">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden border border-rose-400/60 flex-shrink-0 shadow-[0_0_24px_rgba(225,29,72,0.45)]">
+                <img
+                  src="GEM_PHOTO_49BF1DE5-F667-4656-BD26-443BD6BC3F68_L0_001_28296D37-964D-489D-AC4C-323ED61611D1_133BE898-5B67-461A-8351-F074A0FAD78D.jpeg"
+                  alt="AS King 78 Front Logo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/128x128/1a050a/f43f5e?text=AS+KING+78';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Official Front Emblem</div>
+                <h2 class="text-xl font-black tracking-tight text-white leading-tight truncate">
+                  AS King <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-red-300 to-amberGold">78 Esports</span>
+                </h2>
+                <p class="text-[11px] text-purple-200/75 truncate">Daily Custom Rooms • Weekly Membership</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-purple-200/75 leading-relaxed">
+              Daily custom rooms & competitive clashes hosted by <strong class="text-white">AS King 78</strong>. Prove your clutch & claim the Weekly Membership!
+            </p>
+
+            <!-- Countdown Timer Boxes -->
+            <div class="mt-4 pt-4 border-t border-white/10">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-purple-300/80 mb-2">Next Match Starts In</p>
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-2xl bg-black/45 border border-violetGlow/25 py-2.5">
+                  <div id="cd-hours" class="text-2xl font-black text-white tabular-nums leading-none">00</div>
+                  <div class="text-[10px] font-semibold text-purple-300/70 uppercase mt-1">Hours</div>
+                </div>
+                <div class="rounded-2xl bg-black/45 border border-violetGlow/25 py-2.5">
+                  <div id="cd-mins" class="text-2xl font-black text-violetGlow tabular-nums leading-none">00</div>
+                  <div class="text-[10px] font-semibold text-purple-300/70 uppercase mt-1">Minutes</div>
+                </div>
+                <div class="rounded-2xl bg-black/45 border border-amberGold/35 py-2.5">
+                  <div id="cd-secs" class="text-2xl font-black text-amberGold tabular-nums leading-none">00</div>
+                  <div class="text-[10px] font-semibold text-amber-200/70 uppercase mt-1">Seconds</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="glass-card rounded-2xl p-3 text-center">
+            <div class="text-lg font-black text-amberGold leading-none">₹10</div>
+            <div class="text-[10px] font-semibold text-purple-200/70 mt-1">Entry Fee</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 text-center">
+            <div class="text-xs font-black text-violetGlow leading-tight">Weekly<br/>Member</div>
+            <div class="text-[10px] font-semibold text-purple-200/70 mt-0.5">Booyah Prize</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 text-center">
+            <div class="text-lg font-black text-white leading-none">48</div>
+            <div class="text-[10px] font-semibold text-purple-200/70 mt-1">Total Slots</div>
+          </div>
+        </div>
+
+        <!-- Match Rules Badges -->
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-purple-100">48 Players</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-purple-100">Max 4 Kill</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-purple-100">Tonight 8 PM</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-purple-100">Solo / Squad</span>
+        </div>
+
+        <!-- Featured Match Card -->
+        <div class="glass-card-gold rounded-3xl p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-md bg-amberGold/20 text-amberGold text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Featured Match</span>
+              <h3 class="text-base font-extrabold text-white">Big Tournament • Solo BR Rush</h3>
+              <p class="text-xs text-purple-100/80 mt-0.5">Booyah = <span class="text-amberGold font-bold">Weekly Membership</span></p>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-black text-amberGold">₹10</div>
+              <div class="text-[10px] text-purple-200/70 font-medium">per slot</div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex justify-between text-[11px] font-semibold text-purple-200/80 mb-1">
+              <span>Slots Filled</span>
+              <span class="text-white">36 / 48 Players</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-black/50 overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-violetGlow to-amberGold"></div>
+            </div>
+          </div>
+
+          <button onclick="goToRegisterWithMode('Solo')" class="mt-4 w-full py-3.5 rounded-2xl bg-gradient-to-r from-violetGlow via-purple-500 to-amberGold text-obsidian font-extrabold text-sm tracking-wide shadow-glowViolet active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+            <span>Join Match (₹10 Entry)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <a href="https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full py-2.5 rounded-2xl bg-white/5 hover:bg-violetGlow/15 border border-violetGlow/30 text-violetGlow font-bold text-xs tracking-wide transition flex items-center justify-center gap-1.5">
+            <span>Follow @as______king_78</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 2: MATCHES                                          -->
+      <!-- ======================================================= -->
+      <section id="tab-matches" class="tab-panel space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h2 class="text-xl font-black text-white">Daily Matches</h2>
+            <p class="text-xs text-purple-200/70">Pick your mode • All entries ₹10</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold uppercase">Live</span>
+        </div>
+
+        <!-- Match Card 1: Solo BR Rush -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-violetGlow/20 text-violetGlow text-[10px] font-bold uppercase">Solo • Max 4 Kill</span>
+              <h3 class="text-base font-extrabold text-white mt-1.5">Solo BR Rush</h3>
+              <p class="text-[11px] text-purple-200/75">Tonight 8:00 PM IST • Bermuda</p>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl bg-amberGold/15 border border-amberGold/40 text-amberGold font-extrabold text-xs">₹10</div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] bg-black/35 rounded-xl px-3 py-2 border border-white/5">
+            <span class="text-purple-200/75">Main Prize</span>
+            <span class="text-amberGold font-bold">Booyah = Weekly Membership</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-purple-200/75">Slots Filled</span>
+              <span class="text-white">36 / 48</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-black/50 overflow-hidden">
+              <div class="h-full w-[75%] rounded-full bg-violetGlow"></div>
+            </div>
+          </div>
+
+          <button onclick="goToRegisterWithMode('Solo')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-violetGlow/25 border border-violetGlow/35 text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+            Register Solo • ₹10
+          </button>
+        </div>
+
+        <!-- Match Card 2: Squad Clash -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-amberGold/20 text-amberGold text-[10px] font-bold uppercase">Squad • Daily</span>
+              <h3 class="text-base font-extrabold text-white mt-1.5">Squad Clash</h3>
+              <p class="text-[11px] text-purple-200/75">Tonight 9:00 PM IST • 12 Squads (48 Players)</p>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl bg-amberGold/15 border border-amberGold/40 text-amberGold font-extrabold text-xs">₹10</div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] bg-black/35 rounded-xl px-3 py-2 border border-white/5">
+            <span class="text-purple-200/75">Main Prize</span>
+            <span class="text-amberGold font-bold">Booyah = Weekly Membership</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-purple-200/75">Slots Filled</span>
+              <span class="text-white">28 / 48</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-black/50 overflow-hidden">
+              <div class="h-full w-[58%] rounded-full bg-amberGold"></div>
+            </div>
+          </div>
+
+          <button onclick="goToRegisterWithMode('Squad')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-amberGold/25 border border-amberGold/35 text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+            Register Squad • ₹10
+          </button>
+        </div>
+
+        <!-- Match Card 3: Classic Custom Room -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-fuchsia-500/20 text-fuchsia-300 text-[10px] font-bold uppercase">Solo / Squad</span>
+              <h3 class="text-base font-extrabold text-white mt-1.5">Classic Custom Room</h3>
+              <p class="text-[11px] text-purple-200/75">Daily 8:30 PM IST • Limited Ammo / Fair Play</p>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl bg-amberGold/15 border border-amberGold/40 text-amberGold font-extrabold text-xs">₹10</div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] bg-black/35 rounded-xl px-3 py-2 border border-white/5">
+            <span class="text-purple-200/75">Main Prize</span>
+            <span class="text-amberGold font-bold">Booyah = Weekly Membership</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-purple-200/75">Slots Filled</span>
+              <span class="text-white">18 / 48</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-black/50 overflow-hidden">
+              <div class="h-full w-[38%] rounded-full bg-fuchsia-400"></div>
+            </div>
+          </div>
+
+          <button onclick="goToRegisterWithMode('Solo')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-fuchsia-500/25 border border-fuchsia-400/35 text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+            Quick Register • ₹10
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 3: JOIN / REGISTER                                  -->
+      <!-- ======================================================= -->
+      <section id="tab-register" class="tab-panel space-y-4">
+        <div class="px-1">
+          <h2 class="text-xl font-black text-white">Join Tournament</h2>
+          <p class="text-xs text-purple-200/70">Register & send DM to <a href="https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==" target="_blank" rel="noopener noreferrer" class="text-violetGlow font-semibold hover:underline">@as______king_78</a></p>
+        </div>
+
+        <!-- Mandatory Follow Reminder -->
+        <div class="rounded-2xl bg-rose-500/15 border border-rose-400/35 px-3.5 py-2.5 text-[11px] font-bold text-rose-100">
+          FOLLOW FIRST, THEN REGISTER — <span class="text-amberGold">NO FOLLOW = NO ENTRY</span>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="register-form" class="glass-card rounded-3xl p-4 space-y-4" onsubmit="handleRegisterSubmit(event)">
+          <!-- Free Fire IGN -->
+          <div>
+            <label for="input-ign" class="block text-xs font-bold text-purple-100 mb-1.5">Free Fire In-Game Name (IGN)</label>
+            <input id="input-ign" type="text" placeholder="e.g. AS King 78" class="w-full px-3.5 py-3 rounded-2xl bg-black/50 border border-white/15 focus:border-violetGlow focus:outline-none text-sm text-white placeholder-purple-300/40 transition" />
+          </div>
+
+          <!-- Free Fire UID -->
+          <div>
+            <label for="input-uid" class="block text-xs font-bold text-purple-100 mb-1.5">Free Fire UID</label>
+            <input id="input-uid" type="text" inputmode="numeric" placeholder="e.g. 1234567890" class="w-full px-3.5 py-3 rounded-2xl bg-black/50 border border-white/15 focus:border-violetGlow focus:outline-none text-sm text-white placeholder-purple-300/40 transition" />
+          </div>
+
+          <!-- Mode Selector -->
+          <div>
+            <span class="block text-xs font-bold text-purple-100 mb-1.5">Select Mode</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="mode-btn-solo" onclick="selectMode('Solo')" class="mode-btn py-2.5 rounded-2xl border text-xs font-extrabold transition bg-violetGlow/25 border-violetGlow text-white shadow-glowViolet">
+                Solo (₹10)
+              </button>
+              <button type="button" id="mode-btn-squad" onclick="selectMode('Squad')" class="mode-btn py-2.5 rounded-2xl border text-xs font-extrabold transition bg-black/40 border-white/15 text-purple-200/75">
+                Squad (₹10)
+              </button>
+            </div>
+            <input type="hidden" id="input-mode" value="Solo" />
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="space-y-2.5 pt-1">
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 cursor-pointer">
+              <input id="check-follow" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-purple-500 flex-shrink-0" />
+              <span class="text-xs text-purple-100 leading-snug">I followed <a href="https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==" target="_blank" rel="noopener noreferrer" class="text-violetGlow font-bold underline">@as______king_78</a> on Instagram (Compulsory)</span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 cursor-pointer">
+              <input id="check-upi" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-amber-400 flex-shrink-0" />
+              <span class="text-xs text-purple-100 leading-snug"><strong class="text-amberGold">₹10 Entry Fee</strong> ready via UPI</span>
+            </label>
+          </div>
+
+          <!-- FamPay QR / UPI ID Placeholder Section -->
+          <div class="rounded-2xl bg-black/45 border border-amberGold/30 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amberGold uppercase tracking-wide">FamPay ₹10 QR / UPI</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amberGold/15 text-amber-200 font-semibold">Manual Verify</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-20 h-20 rounded-xl border border-dashed border-amberGold/50 bg-white/5 flex flex-col items-center justify-center text-center p-1.5 flex-shrink-0">
+                <!-- Swap src below with your FamPay QR image when ready -->
+                <img
+                  id="fampay-qr-img"
+                  src="https://placehold.co/160x160/140924/fbbf24?text=FamPay+QR"
+                  alt="FamPay QR Code Placeholder"
+                  onerror="this.onerror=null;this.src='https://placehold.co/160x160/140924/fbbf24?text=QR+Pending';"
+                  class="w-full h-full object-contain rounded-lg"
+                />
+              </div>
+              <div class="text-[11px] text-purple-100/85 space-y-1">
+                <p class="font-bold text-white">UPI ID: <span id="fampay-upi-id" class="text-amberGold font-mono">YOUR-FAMPAY-UPI@fam</span></p>
+                <p class="text-purple-200/70 leading-snug">Scan QR or pay ₹10, then attach screenshot in Instagram DM with your copied entry.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Validation Error -->
+          <p id="form-error" class="hidden text-xs font-semibold text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-xl px-3 py-2"></p>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violetGlow via-purple-500 to-amberGold text-obsidian font-black text-sm tracking-wide shadow-glowViolet active:scale-[0.98] transition-transform">
+            Submit, Copy & Open DM
+          </button>
+        </form>
+
+        <!-- Success Confirmation Card (Shown after submit / from localStorage) -->
+        <div id="success-card" class="hidden glass-card-gold rounded-3xl p-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 font-black">✓</div>
+            <div>
+              <h3 class="text-sm font-extrabold text-white">Registration Saved & Copied!</h3>
+              <p class="text-[11px] text-purple-100/75">Instagram DM opened — if blocked, tap below to paste & send.</p>
+            </div>
+          </div>
+
+          <pre id="dm-preview" class="text-[11px] font-mono bg-black/60 border border-white/10 rounded-2xl p-3 text-purple-100 whitespace-pre-wrap leading-relaxed"></pre>
+
+          <button type="button" onclick="copyAndOpenInstagramDM()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 via-fuchsia-500 to-amberGold text-obsidian font-black text-xs tracking-wide shadow-glowViolet active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+            <span>Copy & Open DM Now (@as______king_78)</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </button>
+
+          <button type="button" onclick="copyLastMessage()" class="w-full py-2.5 rounded-xl bg-amberGold/20 border border-amberGold/50 text-amberGold font-bold text-xs active:scale-[0.98] transition">
+            Copy DM Message Again
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 4: RULES & APP INFO                                 -->
+      <!-- ======================================================= -->
+      <section id="tab-rules" class="tab-panel space-y-4">
+        <div class="px-1">
+          <h2 class="text-xl font-black text-white">Rules & App Info</h2>
+          <p class="text-xs text-purple-200/70">Fair play guidelines & free install steps</p>
+        </div>
+
+        <!-- Rules Card -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-amberGold uppercase tracking-wider">Tournament Rules</h3>
+          <ul class="space-y-2.5 text-xs text-purple-100/90">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-300 flex items-center justify-center text-[10px] font-bold flex-shrink-0">1</span>
+              <span><strong>Follow Compulsory:</strong> Follow <a href="https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==" target="_blank" rel="noopener noreferrer" class="text-violetGlow font-semibold underline">@as______king_78</a> on Instagram first. No follow = No entry.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-violetGlow/20 text-violetGlow flex items-center justify-center text-[10px] font-bold flex-shrink-0">2</span>
+              <span><strong>Max 4 Kill Rule:</strong> Strictly follow the Max 4 Kill limit where specified.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-violetGlow/20 text-violetGlow flex items-center justify-center text-[10px] font-bold flex-shrink-0">3</span>
+              <span><strong>No Hacks / Panels:</strong> Any script, config, or hack leads to instant permanent ban.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-violetGlow/20 text-violetGlow flex items-center justify-center text-[10px] font-bold flex-shrink-0">4</span>
+              <span><strong>No Teaming:</strong> Teaming in Solo matches will result in immediate disqualification.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amberGold/20 text-amberGold flex items-center justify-center text-[10px] font-bold flex-shrink-0">5</span>
+              <span><strong>Weekly Membership Payout:</strong> Verified Booyah winner receives Weekly Membership.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Install as App Card -->
+        <div class="glass-card-gold rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">Install as Free App</h3>
+              <p class="text-[11px] text-purple-100/75">Works on both iPhone & Samsung</p>
+            </div>
+            <button onclick="openInstallModal()" class="px-3 py-1.5 rounded-xl bg-amberGold text-obsidian font-extrabold text-[11px] active:scale-95 transition">
+              View Guide
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1 text-[11px]">
+            <div class="rounded-2xl bg-black/45 border border-white/10 p-3">
+              <div class="font-extrabold text-white mb-1">iPhone (Safari)</div>
+              <p class="text-purple-200/75 leading-snug">Tap <strong>Share</strong> → <strong>Add to Home Screen</strong></p>
+            </div>
+            <div class="rounded-2xl bg-black/45 border border-white/10 p-3">
+              <div class="font-extrabold text-white mb-1">Samsung (Chrome)</div>
+              <p class="text-purple-200/75 leading-snug">Tap <strong>⋮ Menu</strong> → <strong>Install app</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-[11px] text-purple-300/50 pb-2">
+          AS King 78 • <a href="https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==" target="_blank" rel="noopener noreferrer" class="hover:text-violetGlow underline transition">Follow @as______king_78</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating iOS-Style Bottom Tab Navigation Bar -->
+    <nav class="fixed sm:sticky bottom-4 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-0 w-[calc(100%-2rem)] max-w-[408px] sm:mx-auto z-40 ios-tab-bar rounded-3xl p-1.5 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-violetGlow bg-violetGlow/15 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Home</span>
+      </button>
+
+      <button onclick="switchTab('matches')" id="nav-matches" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-purple-200/65 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Matches</span>
+      </button>
+
+      <button onclick="switchTab('register')" id="nav-register" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-purple-200/65 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Join</span>
+      </button>
+
+      <button onclick="switchTab('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-purple-200/65 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Rules</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-5 space-y-4 border border-violetGlow/35">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="GEM_PHOTO_49BF1DE5-F667-4656-BD26-443BD6BC3F68_L0_001_28296D37-964D-489D-AC4C-323ED61611D1_133BE898-5B67-461A-8351-F074A0FAD78D.jpeg"
+            alt="AS King 78 Icon"
+            onerror="this.onerror=null;this.src='https://placehold.co/64x64/1a050a/f43f5e?text=AS78';"
+            class="w-9 h-9 rounded-xl object-cover border border-rose-400/60"
+          />
+          <h3 class="text-base font-black text-white">Install AS KING 78 App</h3>
+        </div>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="space-y-3 text-xs text-purple-100/90">
+        <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
+          <p class="font-extrabold text-violetGlow mb-1">📱 iPhone (Safari)</p>
+          <p>1. Open this link in Safari.<br/>2. Tap the <strong>Share</strong> icon at the bottom.<br/>3. Select <strong>Add to Home Screen</strong> → Tap <strong>Add</strong>.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
+          <p class="font-extrabold text-amberGold mb-1">🤖 Samsung / Android (Chrome)</p>
+          <p>1. Open this link in Chrome.<br/>2. Tap the <strong>⋮ (3 dots)</strong> menu.<br/>3. Select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+        </div>
+      </div>
+      <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violetGlow to-amberGold text-obsidian font-extrabold text-xs">
+        Got it!
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-emerald-500 text-obsidian font-extrabold text-xs shadow-lg whitespace-nowrap">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    // --- TAB NAVIGATION ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-violetGlow', 'bg-violetGlow/15');
+        btn.classList.add('text-purple-200/65');
+      });
+
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('text-violetGlow', 'bg-violetGlow/15');
+        activeBtn.classList.remove('text-purple-200/65');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- QUICK CTA FROM HOME / MATCHES ---
+    function goToRegisterWithMode(mode) {
+      selectMode(mode);
+      switchTab('register');
+    }
+
+    // --- MODE SELECTOR ---
+    function selectMode(mode) {
+      document.getElementById('input-mode').value = mode;
+      const soloBtn = document.getElementById('mode-btn-solo');
+      const squadBtn = document.getElementById('mode-btn-squad');
+
+      if (mode === 'Solo') {
+        soloBtn.className = 'mode-btn py-2.5 rounded-2xl border text-xs font-extrabold transition bg-violetGlow/25 border-violetGlow text-white shadow-glowViolet';
+        squadBtn.className = 'mode-btn py-2.5 rounded-2xl border text-xs font-extrabold transition bg-black/40 border-white/15 text-purple-200/75';
+      } else {
+        squadBtn.className = 'mode-btn py-2.5 rounded-2xl border text-xs font-extrabold transition bg-amberGold/25 border-amberGold text-white shadow-glowGold';
+        soloBtn.className = 'mode-btn py-2.5 rounded-2xl border text-xs font-extrabold transition bg-black/40 border-white/15 text-purple-200/75';
+      }
+    }
+
+    // --- LIVE COUNTDOWN TO 8:00 PM IST ---
+    function updateCountdown() {
+      const now = new Date();
+      // Target 20:00:00 local time (IST for users in India)
+      const target = new Date(now);
+      target.setHours(20, 0, 0, 0);
+
+      if (now >= target) {
+        // Move countdown to next day's 8:00 PM
+        target.setDate(target.getDate() + 1);
+      }
+
+      const diff = target - now;
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-hours').textContent = String(hrs).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- CLIPBOARD HELPER (iFrame safe) ---
+    function copyTextToClipboard(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('DM Message copied! Paste in @as_king_78 DM');
+      } catch (err) {
+        showToast('Copy failed — please copy manually');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // --- REGISTRATION FORM SUBMIT ---
+    let lastDmMessage = '';
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const errorEl = document.getElementById('form-error');
+      const ign = document.getElementById('input-ign').value.trim();
+      const uid = document.getElementById('input-uid').value.trim();
+      const mode = document.getElementById('input-mode').value;
+      const followed = document.getElementById('check-follow').checked;
+      const upiReady = document.getElementById('check-upi').checked;
+
+      if (!ign || !uid) {
+        errorEl.textContent = 'Please enter both your Free Fire IGN and UID.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (!followed) {
+        errorEl.textContent = 'You must follow @as______king_78 on Instagram first (No Follow = No Entry).';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (!upiReady) {
+        errorEl.textContent = 'Please confirm that ₹10 Entry Fee is ready via UPI.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+
+      const registration = {
+        ign,
+        uid,
+        mode,
+        entryFee: '₹10',
+        timestamp: new Date().toISOString()
+      };
+
+      // Save to localStorage
+      try {
+        localStorage.setItem('as_king_78_last_reg', JSON.stringify(registration));
+      } catch (e) {}
+
+      lastDmMessage =
+`🔥 AS KING 78 TOURNAMENT ENTRY 🔥
+IGN: ${ign}
+UID: ${uid}
+Mode: ${mode}
+Entry Fee: ₹10 (UPI Ready)
+Followed @as______king_78: YES ✅`;
+
+      document.getElementById('dm-preview').textContent = lastDmMessage;
+      document.getElementById('success-card').classList.remove('hidden');
+      copyTextToClipboard(lastDmMessage);
+      triggerInstagramRedirect();
+    }
+
+    function triggerInstagramRedirect() {
+      const webUrl = 'https://www.instagram.com/as______king_78?avpt=MTRjcnRkYWJvczBiOA==';
+      const appDeepLink = 'instagram://user?username=as______king_78';
+
+      try {
+        // Attempt native Instagram app deep-link first, then fallback to profile/DM URL
+        const popup = window.open(webUrl, '_blank', 'noopener,noreferrer');
+        if (!popup) {
+          window.location.href = appDeepLink;
+          setTimeout(() => {
+            window.location.href = webUrl;
+          }, 900);
+        }
+      } catch (e) {
+        window.location.href = webUrl;
+      }
+    }
+
+    function copyAndOpenInstagramDM() {
+      if (lastDmMessage) {
+        copyTextToClipboard(lastDmMessage);
+      }
+      triggerInstagramRedirect();
+    }
+
+    function copyLastMessage() {
+      if (lastDmMessage) {
+        copyTextToClipboard(lastDmMessage);
+      }
+    }
+
+    // --- INSTALL MODAL ---
+    function openInstallModal() {
+      document.getElementById('install-modal').classList.remove('hidden');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('install-modal').classList.add('hidden');
+    }
+
+    // --- RESTORE LAST REGISTRATION IF EXISTS ---
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem('as_king_78_last_reg');
+        if (saved) {
+          const reg = JSON.parse(saved);
+          lastDmMessage =
+`🔥 AS KING 78 TOURNAMENT ENTRY 🔥
+IGN: ${reg.ign}
+UID: ${reg.uid}
+Mode: ${reg.mode}
+Entry Fee: ₹10 (UPI Ready)
+Followed @as______king_78: YES ✅`;
+          document.getElementById('dm-preview').textContent = lastDmMessage;
+          document.getElementById('success-card').classList.remove('hidden');
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
